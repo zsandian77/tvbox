@@ -253,7 +253,7 @@ const logic = {
             }
             try {
                 const ph = await http(iframe, {headers: {"User-Agent": UA, "Referer": pageUrl}});
-                const dm = String(ph || "").match(/https?:\/\/[^"'\s<>]+\.m3u8[^"'\s<>]*/i);
+                const dm = String(ph).match(/https?:\/\/[^"'\s<>]+\.(?:m3u8|mp4)[^"'\s<>]*/i);
                 if (dm) return {parse: 0, jx: 0, url: unescapeHtml(dm[0])};
             } catch (e) {
             }
